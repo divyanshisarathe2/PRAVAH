@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRAVAHH | Discover</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #F8FAFC;
+            color: #0F172A;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #7895C7;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #7895C7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748B;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 25px auto 40px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #E2E8F0;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #7895C7;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .card a {
+            text-decoration: none;
+            color: #7895C7;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .no-result {
+            text-align: center;
+            color: #64748B;
+            display: none;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        @media(max-width: 750px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PRAVAHH</div>
+
+    <nav>
+            <a href="Home.html">Home</a>
+            <a href="reminder.html">reminder</a>
+            <a href="documents.html">Documents</a>
+            <a href="track.html">Track</a>
+            <a href="discover.html">discover</a>
+            <a href="guidance.html">guidance</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Discover Opportunities</h1>
+        <p>Explore useful services, information and resources in one place.</p>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search for a service or process..."
+            onkeyup="searchCards()">
+    </div>
+
+    <div class="grid" id="cardGrid">
+
+        <div class="card">
+            <h2>Government Services</h2>
+            <p>Explore information about government services and important public processes.</p>
+            <a href="https://www.india.gov.in/" target="_blank">Explore →</a>
+        </div>
+
+        <div class="card">
+            <h2>Education</h2>
+            <p>Find educational information, student resources and academic services.</p>
+            <a href="https://www.education.gov.in/" target="_blank">Explore →</a>
+        </div>
+
+        <div class="card">
+            <h2>Scholarships</h2>
+            <p>Discover scholarship information and student financial assistance.</p>
+            <a href="https://scholarships.gov.in/" target="_blank">Explore →</a>
+        </div>
+
+        <div class="card">
+            <h2>Identity Documents</h2>
+            <p>Find information about identity documents and related services.</p>
+            <a href="https://uidai.gov.in/" target="_blank">Explore →</a>
+        </div>
+
+        <div class="card">
+            <h2>Passport Services</h2>
+            <p>Explore passport application procedures and related information.</p>
+            <a href="https://www.passportindia.gov.in/" target="_blank">Explore →</a>
+        </div>
+
+        <div class="card">
+            <h2>Digital Services</h2>
+            <p>Access digital government platforms and online public services.</p>
+            <a href="https://www.digilocker.gov.in/" target="_blank">Explore →</a>
+        </div>
+
+    </div>
+
+    <p class="no-result" id="noResult">No matching services found.</p>
+
+</div>
+
+<footer>
+    © 2026 PRAVAHH. Making processes simpler.
+</footer>
+
+<script>
+    function searchCards() {
+
+        let input = document.getElementById("search").value.toLowerCase();
+        let cards = document.querySelectorAll(".card");
+        let found = 0;
+
+        cards.forEach(function(card) {
+
+            let text = card.innerText.toLowerCase();
+
+            if (text.includes(input)) {
+                card.style.display = "block";
+                found++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        document.getElementById("noResult").style.display =
+            found === 0 ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>

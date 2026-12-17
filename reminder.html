@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRAVAHH | Reminders</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #F8FAFC;
+            color: #0F172A;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #7895C7;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #7895C7;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748B;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #E2E8F0;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background: #7895C7;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #5F7EAF;
+        }
+
+        .reminder {
+            background: #F1F5F9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reminder p {
+            color: #64748B;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .delete {
+            background: #E89A91;
+            padding: 8px 12px;
+        }
+
+        .delete:hover {
+            background: #D77F75;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+                display: inline-block;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PRAVAHH</div>
+
+    <nav>
+            <a href="Home.html">Home</a>
+            <a href="reminder.html">reminder</a>
+            <a href="documents.html">Documents</a>
+            <a href="track.html">Track</a>
+            <a href="discover.html">discover</a>
+            <a href="guidance.html">guidance</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Never Miss a Deadline</h1>
+        <p>Keep track of important dates, tasks and application deadlines.</p>
+    </div>
+
+    <div class="card">
+        <h2>Add a Reminder</h2>
+
+        <input type="text" id="title" placeholder="Reminder title">
+
+        <textarea id="description" placeholder="Add a short description"></textarea>
+
+        <input type="date" id="date">
+
+        <button onclick="addReminder()">Add Reminder</button>
+    </div>
+
+    <div class="card">
+        <h2>Your Reminders</h2>
+        <div id="reminderList">
+            <p style="color:#64748B;">No reminders added yet.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 PRAVAHH. Making processes simpler.
+</footer>
+
+<script>
+    function addReminder() {
+        let title = document.getElementById("title").value.trim();
+        let description = document.getElementById("description").value.trim();
+        let date = document.getElementById("date").value;
+
+        if (title === "" || date === "") {
+            alert("Please enter a title and date.");
+            return;
+        }
+
+        let reminderList = document.getElementById("reminderList");
+
+        if (reminderList.innerText === "No reminders added yet.") {
+            reminderList.innerHTML = "";
+        }
+
+        let reminder = document.createElement("div");
+        reminder.className = "reminder";
+
+        let content = document.createElement("div");
+
+        let heading = document.createElement("strong");
+        heading.textContent = title;
+
+        let details = document.createElement("p");
+        details.textContent = description + " | Date: " + date;
+
+        content.appendChild(heading);
+        content.appendChild(details);
+
+        let deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete";
+
+        deleteButton.onclick = function() {
+            reminder.remove();
+
+            if (reminderList.children.length === 0) {
+                reminderList.innerHTML =
+                    '<p style="color:#64748B;">No reminders added yet.</p>';
+            }
+        };
+
+        reminder.appendChild(content);
+        reminder.appendChild(deleteButton);
+
+        reminderList.appendChild(reminder);
+
+        document.getElementById("title").value = "";
+        document.getElementById("description").value = "";
+        document.getElementById("date").value = "";
+    }
+</script>
+
+</body>
+</html>
